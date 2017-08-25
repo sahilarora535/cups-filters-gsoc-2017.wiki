@@ -36,7 +36,7 @@ The other big challenge was debugging PCLm files. There was a time when they wer
 
 # Achievements
 
-The code changes made and features added in this project have made it to `cups-filters v1.17.0`. Also, [QPDF](https://github.com/qpdf/qpdf) has also been released to `v7.0.0` and facilitates PCLm creation mode. PCLm compatibility will be first introduced as a new feature in Ubuntu 17.10 Artful! This will make Ubuntu Artful be as capable as many mobile devices when it comes to printing.
+The code changes made and features added in this project have made it to `cups-filters v1.17.0`. Also, [QPDF](https://github.com/qpdf/qpdf) has also been released to `v7.0.0` and facilitates PCLm creation mode. PCLm compatibility will be first introduced as a new feature in **Ubuntu 17.10 Artful**! This will make Ubuntu Artful be as capable as many mobile devices when it comes to printing.
 
 # Code Links
 
