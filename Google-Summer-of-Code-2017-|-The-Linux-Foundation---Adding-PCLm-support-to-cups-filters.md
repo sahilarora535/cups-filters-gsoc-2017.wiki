@@ -1,10 +1,24 @@
 # Introduction
 
-This repository is a part of the project ["Add support to CUPS-FILTERS for enabling conversion to and printing of PCLm files supported by IPP everywhere printers."](https://summerofcode.withgoogle.com/projects/#5890409539567616) done during the Google Summer of Code 2017 under the mentorship of The Linux Foundation as guiding organization.
+This repository is a part of the project ["Add support to CUPS-FILTERS for enabling conversion to and printing of PCLm files supported by IPP everywhere printers."](https://summerofcode.withgoogle.com/projects/#5890409539567616) done during the Google Summer of Code 2017 under the mentorship of [The Linux Foundation](https://www.linuxfoundation.org/) as guiding organization.
+
+# Mentors
+
+1. **Till Kamppeter**: Till Kamppeter was invited in 2006 to work for the Free Standards Group (now [The Linux Foundation](https://www.linuxfoundation.org/)) merging <http://linuxprinting.org> into [OpenPrinting](http://openprinting.org/) and leading the OpenPrinting project full time. With OpenPrinting, he leads the development of new printing architectures, technologies, printing infrastructure, and interface standards for Linux and Unix-style operating systems. For this he is in contact with the leading printer manufacturers, all relevant free software projects, and the distribution vendors.
+Till is also a distinguished [Linux Foundation Fellow](https://www.linuxfoundation.org/about/linux-foundation-fellows/). 
+ 
+  - Contact: till [dot] kamppeter [at] gmail [dot] com
+  - Github: <https://github.com/tillkamppeter>
+
+2. **Jay Berkenbilt**: Jay is the creator and maintainer of the widely used [QPDF](https://github.com/qpdf/qpdf) library. He is currently the Principal Release Manager at [Appian](https://www.appian.com/).
+
+  - Contact: ejb [at] ql [dot] org
+  - Github: <https://github.com/jberkenbilt>
 
 # About CUPS and CUPS-FILTERS
 
 [CUPS](https://www.cups.org/) is the standards-based, open source printing system developed by Apple Inc. for macOS® and other UNIX®-like operating systems. CUPS uses the Internet Printing Protocol (IPP) to support printing to local and network printers. CUPS is the primary printing software. CUPS-FILTERS is a software which is shipped with CUPS and is mainly responsible for, as the name suggests, filtering the data that goes to the printer, for example converting the print file to a format supported by the printer, getting [IPP](https://en.wikipedia.org/wiki/Internet_Printing_Protocol) attributes from the printer, etc.
+
 
 # About the Internet Printing Protocol (IPP)
 
@@ -16,7 +30,7 @@ Printers have always come with a CD when you buy it, which contained all the dri
 
 PCLm is a file format which was created by [HP](https://en.wikipedia.org/wiki/Hewlett-Packard), and is a light-weight, strict subset of PDF which makes printing fast and efficient. That means that it can be viewed by a normal PDF viewer. It is streamable, i.e. can be printed page by page unlike PDFs, where PDF files require them to be loaded completely to the printer memory to be printed. Many cheap printers which are low on memory have this limitation of printing large PDF files, and here PCLm comes to the rescue. It also makes printing faster for high end printers. PCLm is also one of the standard file formats supported by [Wifi-Direct](https://www.wi-fi.org/discover-wi-fi/wi-fi-direct) and [Mopria](http://mopria.org/) printing standards.
 
-#About the project
+# About the project
 
 Until now, there were no open source softwares which could create a PCLm file. The only software which is paid is [PCLWorks](http://www.pclworks.com/), which is a proprietary software. Other implementations of PCLm include the softwares included by the printer manufacturers, but they are not available for linux operating systems. Hence, this project is an attempt at converting an input file to a valid PCLm file for the printer to print it.
 
@@ -48,6 +62,12 @@ The code changes made and features added in this project have made it to `cups-f
 4. I also had to make changes to QPDF for completing this project. The commit for which can be found here: <https://github.com/qpdf/qpdf/commit/b19210fa7dbab7efa7a3cd65653be4ff2f6e08e9>
 5. To test the code, I created a tool to create some sample PCLm files from raster images. You can also find some saple PCLm files here. This has also been completely written by me, and can be found here: <http://github.com/sahilarora535/raster-to-pclm/>.
 
+# Footnotes
 
- 
+## cups-filters
+cups-filters got split out of CUPS for CUPS version 1.6.x, containing the filters and backends which Apple does not need for Mac OS X and therefore did not want to maintain any more. [Till Kamppeter](https://github.com/tillkamppeter) had overtaken this part as an OpenPrinting project named cups-filters. He added cups-browsed as CUPS itself did not automatically make remote CUPS queues available locally any more. He also took maintainership on all CUPS features which Apple has given up. With the time, cups-filters got improved cups-filters, especially switched to a PDF-based printing workflow, added legacy CUPS broadcasting/browsing, sophisticated filtering of remote printers, auto setup of remote IPP printers, driverless printing, etc., and all the time kept it compatible with new CUPS features.
+
+## Internet Printing Protocol
+
+IPP was created in the late 1990s and was base of CUPS which got 1.0 in 2000, well before smartphones appeared, but IPP 2.0 added things like the possibility to poll the full set of printer capabilities to allow driverless printing.
 
